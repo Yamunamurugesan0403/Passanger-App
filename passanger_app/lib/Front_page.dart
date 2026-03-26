@@ -1,7 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:passanger_app/welcome_page.dart';
+import 'package:passanger_app/Welcome_page.dart';
+
 class frontpage extends StatefulWidget {
   const frontpage({super.key});
 

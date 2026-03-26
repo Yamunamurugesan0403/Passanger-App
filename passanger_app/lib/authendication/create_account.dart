@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:passanger_app/authendication/signIn_page.dart';
-import 'package:passanger_app/profile.dart';
+import 'package:passanger_app/Complete_profile.dart';
 import 'package:provider/provider.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class signUp extends StatefulWidget {
   const signUp({super.key});
@@ -37,7 +38,7 @@ class _signUpState extends State<signUp> {
                 child: Column(
                   children: [
                     Text(
-                      'Create Account',
+                      'Create Account'.tr(),
                       style: TextStyle(
                         color: Colors.black,
                         fontSize: 25,
@@ -46,7 +47,7 @@ class _signUpState extends State<signUp> {
                     ),
                     SizedBox(height: 10),
                     Text(
-                      'Fill your information below or register \n with  your social account.',
+                      'Fill your information below or register \n with  your social account.'.tr(),
                       style: TextStyle(color: Colors.grey, fontSize: 15),
                       textAlign: TextAlign.center,
                     ),
@@ -62,7 +63,7 @@ class _signUpState extends State<signUp> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Name'),
+                    Text('Name'.tr()),
                     TextFormField(
                       controller: nameController,
                       decoration: InputDecoration(
@@ -77,7 +78,7 @@ class _signUpState extends State<signUp> {
 
                     //EMAIL
 
-                    Text('Email'),
+                    Text('Email'.tr()),
                     TextFormField(
                       controller: emailcontroller,
                       decoration: InputDecoration(
@@ -92,7 +93,7 @@ class _signUpState extends State<signUp> {
 
                     //PASSWORD
 
-                    Text('Password'),
+                    Text('Password'.tr()),
                     TextFormField(
                       obscureText: obsecureText,
                       controller: passwordController,
@@ -124,11 +125,11 @@ class _signUpState extends State<signUp> {
                         ),
                         RichText(
                           text: TextSpan(
-                            text: 'Agree with ',
+                            text: 'Agree with '.tr(),
                             style: TextStyle(color: Colors.black, fontSize: 20),
                             children: [
                               TextSpan(
-                                text: 'Terms & Condition',
+                                text: 'Terms & Condition'.tr(),
                                 style: TextStyle(
                                   color: Colors.orange,
                                   fontSize: 20,
@@ -170,7 +171,7 @@ class _signUpState extends State<signUp> {
                           ),
                         ),
                         child: Text(
-                          'Sign Up',
+                          'Sign Up'.tr(),
                           style: TextStyle(color: Colors.white),
                         ),
                       ),
@@ -185,7 +186,7 @@ class _signUpState extends State<signUp> {
                         Padding(
                           padding: EdgeInsets.all(10),
                           child: Text(
-                            'Or sign in with',
+                            'Or sign in with'.tr(),
                             style: TextStyle(color: Colors.grey, fontSize: 15),
                           ),
                         ),
@@ -219,7 +220,7 @@ class _signUpState extends State<signUp> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text("Don't have an account ?"),
+                        Text("Don't have an account ?".tr()),
                         TextButton(
                           onPressed: () {
                             Navigator.pushReplacement(
@@ -228,7 +229,7 @@ class _signUpState extends State<signUp> {
                             );
                           },
                           child: Text(
-                            'Sign Up',
+                            'Sign Up'.tr(),
                             style: TextStyle(color: Colors.orange),
                           ),
                         ),

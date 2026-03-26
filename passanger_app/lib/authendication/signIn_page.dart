@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:passanger_app/authendication/create_account.dart';
 import 'package:passanger_app/authendication/passwordreset_page.dart';
-import 'package:passanger_app/profile.dart';
+import 'package:passanger_app/current_location.dart';
 import 'package:provider/provider.dart';
+import 'package:easy_localization/easy_localization.dart';
 
-class SignIn extends StatefulWidget {
+ class SignIn extends StatefulWidget {
   const SignIn({super.key});
 
   @override
-  State<SignIn> createState() => _SignInState();
+  State<SignIn> createState() => _SignInState(); 
 }
 
 class _SignInState extends State<SignIn> {
@@ -19,6 +20,7 @@ class _SignInState extends State<SignIn> {
     super.initState();
     Future.microtask(() {
       context.read<AuthController>().errorMessage = "";
+
     });
   }
 
@@ -26,8 +28,23 @@ class _SignInState extends State<SignIn> {
 
   @override
   Widget build(BuildContext context) {
+    
     final auth = context.watch<AuthController>();
     return Scaffold(
+       floatingActionButton: Consumer<LangProvider>(
+    builder: (context, lang, child) {
+      return FloatingActionButton.extended(
+        onPressed: () {
+          context.read<LangProvider>().toggleLanguage(context);
+        },
+        backgroundColor: Colors.orange,
+        label: Text(
+          lang.isTamil ? "EN" : "தமிழ்",
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
+      );
+    },
+  ),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -37,7 +54,7 @@ class _SignInState extends State<SignIn> {
                 SizedBox(height: 80),
 
                 Text(
-                  'Sign In',
+                  'Sign In'.tr(),
                   style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold,
                     fontFamily: "Merriweather",
                   ),
@@ -46,7 +63,7 @@ class _SignInState extends State<SignIn> {
                 SizedBox(height: 10),
 
                 Text(
-                  "Hi! Welcome back, you've been missed",
+                  "Hi! Welcome back, you've been missed".tr(),
                   style: TextStyle(color: Colors.grey, fontSize: 15),
                 ),
 
@@ -59,8 +76,8 @@ class _SignInState extends State<SignIn> {
                       TextFormField(
                         controller: emailController,
                         decoration: InputDecoration(
-                          labelText: 'Email',
-                          hintText: 'example@gmail.com',
+                          labelText: 'Email'.tr(),
+                          hintText: 'example@gmail.com'.tr(),
                           prefixIcon: Icon(Icons.email_outlined),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -74,8 +91,8 @@ class _SignInState extends State<SignIn> {
                         controller: passwordController,
                         obscureText: auth.isObsecureText,
                         decoration: InputDecoration(
-                          labelText: 'Password',
-                          hintText: 'Enter your password',
+                          labelText: 'Password'.tr(),
+                          hintText: 'Enter your password'.tr(),
                           suffixIcon: IconButton(
                             onPressed: () {
                               auth.togglePasswordVisibility();
@@ -104,7 +121,7 @@ class _SignInState extends State<SignIn> {
                             );
                           },
                           child: Text(
-                            'Forgot Password?',
+                            'Forgot Password?'.tr(),
                             style: TextStyle(color: Colors.orange),
                           ),
                         ),
@@ -118,6 +135,9 @@ class _SignInState extends State<SignIn> {
                           style: TextStyle(color: Colors.red),
                         ),
 
+                        //SIGN IN BUTTON
+                
+
                       SizedBox(
                         width: double.infinity,
                         height: 50,
@@ -127,10 +147,10 @@ class _SignInState extends State<SignIn> {
                               emailController.text,
                               passwordController.text,
                             );
-                            if (auth.errorMessage.isEmpty) {
+                            if (auth.errorMessage.isEmpty) {                       
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(builder: (_) => Profile()),
+                                MaterialPageRoute(builder: (_) =>CurrentLocation()),
                               );
                             }
                           },
@@ -142,7 +162,7 @@ class _SignInState extends State<SignIn> {
                             ),
                           ),
                           child: Text(
-                            'Sign In',
+                            'Sign In'.tr(),
                             style: TextStyle(color: Colors.white, fontSize: 16),
                           ),
                         ),
@@ -159,7 +179,7 @@ class _SignInState extends State<SignIn> {
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 10),
                       child: Text(
-                        'Or sign in with',
+                        'Or sign in with'.tr(),
                         style: TextStyle(color: Colors.grey),
                       ),
                     ),
@@ -195,7 +215,7 @@ class _SignInState extends State<SignIn> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text("Don't have an account? "),
+                    Text("Don't have an account? ".tr()),
                     TextButton(
                       onPressed: () {
                         Navigator.push(
@@ -204,7 +224,7 @@ class _SignInState extends State<SignIn> {
                         );
                       },
                       child: Text(
-                        'Sign Up',
+                        'Sign Up'.tr(),
                         style: TextStyle(color: Colors.orange),
                       ),
                     ),
@@ -230,22 +250,36 @@ class AuthController extends ChangeNotifier {
 
   Future<void> login(String email, String password) async {
     if (email.isEmpty || password.isEmpty) {
-      errorMessage = "Please enter email and password";
+      errorMessage = "Please enter email and password".tr();
       notifyListeners();
       return;
     }
     if(!email.contains("@")){
-      errorMessage ="Invalid email";
+      errorMessage ="Invalid email".tr();
       notifyListeners();
       return;
     }
 
     if (password.length<8){
-      errorMessage ="Password contains at least 8 characters";
+      errorMessage ="Password contains at least 8 characters".tr();
       notifyListeners();
       return;
     }
     errorMessage="";
+    notifyListeners();
+  }
+}
+
+class LangProvider extends ChangeNotifier {
+  bool isTamil = false;
+
+  void toggleLanguage(BuildContext context) {
+    isTamil = !isTamil;
+    if (isTamil) {
+      context.setLocale(Locale('ta'));
+    } else {
+      context.setLocale(Locale('en'));
+    }
     notifyListeners();
   }
 }

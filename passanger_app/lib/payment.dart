@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:passanger_app/RideFound.dart';
-import 'package:passanger_app/add%20Card.dart';
+import 'package:passanger_app/Add_Card.dart';
+import 'package:passanger_app/Book_a_ride.dart';
+import 'package:passanger_app/Pay_cash.dart';
+import 'package:passanger_app/RequestRide.dart';
 import 'package:provider/provider.dart';
 
 class Payment extends StatefulWidget {
@@ -222,16 +224,36 @@ class _PaymentState extends State<Payment> {
             SizedBox(
               width: 700,
               height: 50,
-              child: ElevatedButton(onPressed: (){
-                Navigator.push(context, MaterialPageRoute(builder: (_)=>RideFounded()));
-              },
-                  style: ElevatedButton.styleFrom(
-                      backgroundColor:
-                      Colors.orange),
-                  child: Text("Confirm Payment",
-                  style: TextStyle(color: Colors.white,
-                  fontSize: 15),)
-              ),
+              child: ElevatedButton(
+  onPressed: () {
+    Navigator.pop(context);
+    // if (auth.SelectedIndex == -1) {
+    //   ScaffoldMessenger.of(context).showSnackBar(
+    //     SnackBar(
+    //       content: Text("Please select a payment method"),
+    //       backgroundColor: Colors.red,
+    //     ),
+    //   );
+    //   return;
+    // }
+
+    // if (auth.SelectedIndex == 0) {
+
+    //   Navigator.push(
+    //     context,
+    //     MaterialPageRoute(builder: (_) => Pay()),
+    //   );
+    // } else {
+     
+    //   Navigator.pop(context);
+    // }
+  },
+  style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
+  child: Text(
+    "Confirm Payment",
+    style: TextStyle(color: Colors.white, fontSize: 15),
+  ),
+),
             ),
           ],
         ),
@@ -241,18 +263,23 @@ class _PaymentState extends State<Payment> {
 }
 
 class PaymentController extends ChangeNotifier {
-  List<String> MYPaymentOptions =
-  ["Paypal", "Apple Pay", "Google Pay"];
-
+  List<String> MYPaymentOptions = ["Paypal", "Apple Pay", "Google Pay"];
   List<String> paymentImages = [
     "assets/images/paypal_img.png",
     "assets/images/apple_icon.png",
     "assets/images/google_icon.png"
   ];
+  
   int SelectedIndex = -1;
+
+  String selectedLabel = "Cash"; 
 
   void selectOption(int index) {
     SelectedIndex = index;
+ 
+    if (index == 0) selectedLabel = "Cash";
+    else if (index == 1) selectedLabel = "Wallet";
+    else selectedLabel = MYPaymentOptions[index - 2];
     notifyListeners();
   }
 }

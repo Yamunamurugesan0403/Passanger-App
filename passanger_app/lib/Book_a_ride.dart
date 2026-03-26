@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:passanger_app/bookRide1.dart';
+import 'package:passanger_app/BookRide1.dart';
+import 'package:passanger_app/ShareContact.dart';
 import 'package:passanger_app/payment.dart';
 import 'package:provider/provider.dart';
 
@@ -211,27 +212,32 @@ class _BookRidePageState extends State<BookRidePage> {
                     SizedBox(height: 20),
 
                     /// OPTIONS
-                    ListTile(
-                      leading: Icon(Icons.payments, color: Colors.orange,
-                      size: 25),
-                      title: Text("Cash"),
-                      trailing:IconButton(onPressed: (){
-                        Navigator.push(context,
-                            MaterialPageRoute(
-                                builder: (_)=>Payment()
-                            )
-                        );
-                      },
-                          icon: (Icon(Icons.arrow_forward_ios)
-                          )
-                      )
-                    ),
+                    Consumer<PaymentController>(
+  builder: (context, paymentController, child) {
+    return ListTile(
+      leading: Icon(Icons.payments, color: Colors.orange, size: 25),
+      // ✅ Selected label dynamic ஆ show ஆகும்
+      title: Text(paymentController.selectedLabel),
+      trailing: IconButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => Payment()),
+          );
+        },
+        icon: Icon(Icons.arrow_forward_ios),
+      ),
+    );
+  },
+),
 
                      ListTile(
                       leading: Icon(Icons.person, color: Colors.orange,
                       size: 25,),
                       title: Text("Book for self"),
-                      trailing: IconButton(onPressed: (){},
+                      trailing: IconButton(onPressed: (){
+                        Navigator.push(context, MaterialPageRoute(builder: (_)=>RideNow()));
+                      },
                           icon: (Icon(Icons.arrow_forward_ios)
                           )
                       ),

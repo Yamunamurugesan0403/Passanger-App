@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:passanger_app/notification.dart';
+import 'package:passanger_app/Notification_access.dart';
 import 'package:provider/provider.dart';
 import 'package:geolocator/geolocator.dart';
 
-import 'location.dart';
+import 'Location.dart';
 class Location extends StatefulWidget {
   const Location({super.key});
 

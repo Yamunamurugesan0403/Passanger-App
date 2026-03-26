@@ -18,8 +18,6 @@ class _VisaCardState extends State<VisaCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
-            /// TOP BAR
             Row(
               children: [
                 IconButton(

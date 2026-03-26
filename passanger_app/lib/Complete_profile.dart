@@ -1,6 +1,35 @@
+import 'dart:io';
+import 'package:image_picker/image_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:passanger_app/location.dart';
+import 'package:passanger_app/Location.dart';
 import 'package:provider/provider.dart';
+
+class ProfileController extends ChangeNotifier {
+  String selectedCountry = "+1";
+  String selectedGender = "Female";
+  File? profileImage;
+
+  final ImagePicker _picker = ImagePicker();
+
+  void changeCountry(String value) {
+    selectedCountry = value;
+    notifyListeners();
+  }
+
+  void changeGender(String value) {
+    selectedGender = value;
+    notifyListeners();
+  }
+
+  Future<void> pickImage() async {
+    final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
+    if (image != null) {
+      profileImage = File(image.path);
+      notifyListeners();
+    }
+  }
+}
+
 
 class Profile extends StatefulWidget {
   const Profile({super.key});
@@ -10,13 +39,20 @@ class Profile extends StatefulWidget {
 }
 
 class _ProfileState extends State<Profile> {
-
   final TextEditingController nameController = TextEditingController();
   final TextEditingController phoneController = TextEditingController();
 
   @override
+  void dispose() {
+    nameController.dispose();
+    phoneController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final Profile=context.watch<profileController>();
+    final controller = context.watch<ProfileController>();
+
     return Scaffold(
       resizeToAvoidBottomInset: true,
       body: SafeArea(
@@ -29,12 +65,10 @@ class _ProfileState extends State<Profile> {
               Row(
                 children: [
                   IconButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
+                    onPressed: () => Navigator.pop(context),
                     icon: Icon(Icons.arrow_back),
                   ),
-                  Expanded(
+                   Expanded(
                     child: Center(
                       child: Text(
                         "Complete your profile",
@@ -42,11 +76,11 @@ class _ProfileState extends State<Profile> {
                       ),
                     ),
                   ),
-                  SizedBox(width: 40),
+                   SizedBox(width: 40),
                 ],
               ),
 
-              SizedBox(height: 10),
+               SizedBox(height: 10),
 
               Text(
                 "Don't worry, only you can see your personal data. No one else will be able to see it.",
@@ -54,7 +88,7 @@ class _ProfileState extends State<Profile> {
                 textAlign: TextAlign.center,
               ),
 
-              SizedBox(height: 30),
+               SizedBox(height: 30),
 
               Center(
                 child: Stack(
@@ -63,27 +97,42 @@ class _ProfileState extends State<Profile> {
                     CircleAvatar(
                       radius: 70,
                       backgroundColor: Colors.grey.shade200,
-                      child: Icon(Icons.person, size: 80),
+                      backgroundImage: controller.profileImage != null
+                          ? FileImage(controller.profileImage!)
+                          : null,
+                      child: controller.profileImage == null
+                          ? Icon(Icons.person, size: 80)
+                          : null,
                     ),
-                    Container(
-                      padding: EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.orange,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        Icons.edit,
-                        size: 18,
-                        color: Colors.white,
+
+
+                    Positioned(
+                      bottom: 0,
+                      right: 0,
+                      child: GestureDetector(
+                        onTap: () => controller.pickImage(),
+                        child: Container(
+                          height: 35,
+                          width: 35,
+                          decoration: BoxDecoration(
+                            color: Colors.orange,
+                            shape: BoxShape.circle,
+                          ),
+                          child:  Icon(
+                            Icons.edit,
+                            size: 18,
+                            color: Colors.white,
+                          ),
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
 
-              SizedBox(height: 30),
+               SizedBox(height: 30),
 
-              /// Name
+
               Text("Name"),
               SizedBox(height: 5),
               TextFormField(
@@ -96,14 +145,13 @@ class _ProfileState extends State<Profile> {
                 ),
               ),
 
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
 
-              /// Phone Number
-              Text("Phone Number"),
-              SizedBox(height: 5),
 
+              const Text("Phone Number"),
+              const SizedBox(height: 5),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 10),
                 decoration: BoxDecoration(
                   border: Border.all(color: Colors.grey),
                   borderRadius: BorderRadius.circular(12),
@@ -111,46 +159,29 @@ class _ProfileState extends State<Profile> {
                 child: Row(
                   children: [
 
-                    /// Country Code Dropdown
                     DropdownButtonHideUnderline(
                       child: DropdownButton<String>(
-                        value: Profile.selectedCountry,
-                        items: [
-                          DropdownMenuItem(
-                            value: "+1",
-                            child: Text("+1"),
-                          ),
-                          DropdownMenuItem(
-                            value: "+91",
-                            child: Text("+91"),
-                          ),
-                          DropdownMenuItem(
-                            value: "+65",
-                            child: Text("+65"),
-                          ),
+                        value: controller.selectedCountry,
+                        items:[
+                          DropdownMenuItem(value: "+1",  child: Text("+1")),
+                          DropdownMenuItem(value: "+91", child: Text("+91")),
+                          DropdownMenuItem(value: "+65", child: Text("+65")),
                         ],
                         onChanged: (value) {
-                          Profile.changeCountry(value!);
+                          if (value != null) controller.changeCountry(value);
                         },
                       ),
                     ),
 
-                    SizedBox(width: 10),
+                     SizedBox(width: 10),
+                    Container(height: 25, width: 1, color: Colors.grey),
+                     SizedBox(width: 10),
 
-                    Container(
-                      height: 25,
-                      width: 1,
-                      color: Colors.grey,
-                    ),
-
-                    SizedBox(width: 10),
-
-                    /// Phone Input
                     Expanded(
                       child: TextField(
                         controller: phoneController,
                         keyboardType: TextInputType.phone,
-                        decoration: InputDecoration(
+                        decoration:  InputDecoration(
                           hintText: "Enter phone number",
                           border: InputBorder.none,
                         ),
@@ -160,51 +191,43 @@ class _ProfileState extends State<Profile> {
                 ),
               ),
 
-              SizedBox(height: 20),
+               SizedBox(height: 20),
 
-              /// Gender
-              Text("Gender"),
-              SizedBox(height: 5),
-
+               Text("Gender"),
+               SizedBox(height: 5),
               DropdownButtonFormField<String>(
-                value: Profile.selectedGender,
+                value: controller.selectedGender,
                 decoration: InputDecoration(
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                items: [
-                  DropdownMenuItem(
-                    value: "Male",
-                    child: Text("Male"),
-                  ),
-                  DropdownMenuItem(
-                    value: "Female",
-                    child: Text("Female"),
-                  ),
-                  DropdownMenuItem(
-                    value: "Others",
-                    child: Text("Others"),
-                  ),
+                items:  [
+                  DropdownMenuItem(value: "Male",   child: Text("Male")),
+                  DropdownMenuItem(value: "Female", child: Text("Female")),
+                  DropdownMenuItem(value: "Others", child: Text("Others")),
                 ],
                 onChanged: (value) {
-                 Profile.changeGender(value!);
+                  if (value != null) controller.changeGender(value);
                 },
               ),
 
-              SizedBox(height: 30),
+             SizedBox(height: 30),
 
-              /// Button
               SizedBox(
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
                   onPressed: () {
+                    // Fixed: use controller.selectedCountry (not interpolation bug)
                     print("Name: ${nameController.text}");
-                    print("Phone: $Profile.SelectedCountry ${phoneController.text}");
-                    print("Gender: $Profile.selectedGender");
+                    print("Phone: ${controller.selectedCountry} ${phoneController.text}");
+                    print("Gender: ${controller.selectedGender}");
 
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (_)=>Location()));
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (_) => const Location()),
+                    );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.orange,
@@ -212,12 +235,9 @@ class _ProfileState extends State<Profile> {
                       borderRadius: BorderRadius.circular(20),
                     ),
                   ),
-                  child: Text(
+                  child: const Text(
                     "Complete Profile",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 15,
-                    ),
+                    style: TextStyle(color: Colors.white, fontSize: 15),
                   ),
                 ),
               ),
@@ -228,21 +248,4 @@ class _ProfileState extends State<Profile> {
       ),
     );
   }
-}
-
-class profileController extends ChangeNotifier{
-  String selectedCountry = "+1";
-  String selectedGender = "Female";
-
-  void changeCountry(String value){
-    selectedCountry = value;
-    notifyListeners();
-  }
-
-  void changeGender(String value){
-    selectedGender = value;
-    notifyListeners();
-  }
-
-
 }

@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:passanger_app/book_a_ride.dart';
-import 'package:passanger_app/destination.dart';
-import 'package:passanger_app/pickup.dart';
+import 'package:passanger_app/BookRide1.dart';
+import 'package:passanger_app/Book_a_ride.dart';
+import 'package:passanger_app/Active_Bookings.dart';
+import 'package:passanger_app/Destination.dart';
+import 'package:passanger_app/Pickup.dart';
+import 'package:passanger_app/Profile.dart';
+import 'package:passanger_app/Wallet.dart';
 import 'package:provider/provider.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class CurrentLocation extends StatefulWidget {
   const CurrentLocation({super.key});
@@ -17,18 +22,17 @@ class _CurrentLocationState extends State<CurrentLocation> {
   Widget build(BuildContext context) {
 
     final boxController = context.watch<BoxController>();
+    final navController = context.watch<BottomNavController>();
 
     return Scaffold(
 
-      /// TOP SEARCH
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: TextFormField(
             decoration: InputDecoration(
-              hintText: "Current Location",
-              prefixIcon: const Icon(Icons.circle,size: 12,color: Colors.orange),
-              suffixIcon: const Icon(Icons.message),
+              hintText: "current_location".tr(),
+              prefixIcon: Icon(Icons.circle, size: 12, color: Colors.orange),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(15),
               ),
@@ -37,243 +41,209 @@ class _CurrentLocationState extends State<CurrentLocation> {
         ),
       ),
 
-      /// BOTTOM PANEL
       bottomNavigationBar: Container(
         height: 420,
-        padding: const EdgeInsets.all(20),
-
-        decoration: const BoxDecoration(
+        padding: EdgeInsets.all(20),
+        decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
           boxShadow: [
-            BoxShadow(
-              color: Colors.black12,
-              blurRadius: 10,
-              offset: Offset(0,-4),
-            )
+            BoxShadow(color: Colors.black12, blurRadius: 10, offset: Offset(0, -4))
           ],
         ),
-
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
-            /// WHERE TO
+            // ── Where to + Manage ──────────────────────────────
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: const [
+              children: [
                 Text(
-                  "Where to?",
-                  style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold),
+                  "where_to".tr(),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 Text(
-                  "MANAGE",
+                  "manage".tr(),
                   style: TextStyle(
-                      color: Colors.orange,
-                      fontWeight: FontWeight.bold),
+                    color: Colors.orange,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
 
-            const SizedBox(height: 20),
+            SizedBox(height: 20),
 
-            /// CARDS
+            // ── Horizontal Cards ───────────────────────────────
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
                 children: [
 
-                  /// DESTINATION
+                  // Destination
                   GestureDetector(
-                    onTap: (){
+                    onTap: () {
                       context.read<BoxController>().selectBox(0);
                       Navigator.push(context,
-                          MaterialPageRoute(
-                              builder: (_)=>
-                                  Destination()
-                          )
-                      );
+                          MaterialPageRoute(builder: (_) => Destination()));
                     },
                     child: Container(
                       height: 200,
                       width: 150,
-                      margin: const EdgeInsets.only(right: 15),
-
+                      margin: EdgeInsets.only(right: 15),
                       decoration: BoxDecoration(
                         color: boxController.selectedIndex == 0
                             ? Colors.orange
                             : Colors.grey[100],
                         borderRadius: BorderRadius.circular(20),
                       ),
-
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-
                           CircleAvatar(
                             radius: 25,
                             backgroundColor: boxController.selectedIndex == 0
                                 ? Colors.white
                                 : Colors.black,
-                            child: Icon(
-                              Icons.location_on,
-                              color: boxController.selectedIndex == 0
-                                  ? Colors.orange
-                                  : Colors.white,
-                            ),
+                            child: Icon(Icons.location_on,
+                                color: boxController.selectedIndex == 0
+                                    ? Colors.orange
+                                    : Colors.white),
                           ),
-
-                          const SizedBox(height:10),
-
+                          SizedBox(height: 10),
                           Text(
-                            "Destination",
+                            "destination".tr(),
                             style: TextStyle(
-                              fontSize:16,
+                              fontSize: 16,
                               color: boxController.selectedIndex == 0
                                   ? Colors.white
                                   : Colors.black,
                             ),
                           ),
-
-                          const SizedBox(height:4),
-
+                          SizedBox(height: 4),
                           Text(
-                            "Enter Destination",
+                            "enter_destination".tr(),
                             style: TextStyle(
-                              fontSize:12,
+                              fontSize: 12,
                               color: boxController.selectedIndex == 0
                                   ? Colors.white
                                   : Colors.grey,
                             ),
-                          )
+                            textAlign: TextAlign.center,
+                          ),
                         ],
                       ),
                     ),
                   ),
 
-                  /// OFFICE
-
+                  // Office
                   GestureDetector(
-                    onTap: (){
+                    onTap: () {
                       context.read<BoxController>().selectBox(1);
+                      Navigator.push(context,
+                          MaterialPageRoute(builder: (_) => ScheduleRide()));
                     },
                     child: Container(
                       height: 200,
                       width: 150,
-                      margin: const EdgeInsets.only(right: 15),
-
+                      margin: EdgeInsets.only(right: 15),
                       decoration: BoxDecoration(
                         color: boxController.selectedIndex == 1
                             ? Colors.orange
                             : Colors.grey[100],
                         borderRadius: BorderRadius.circular(20),
                       ),
-
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-
                           CircleAvatar(
                             radius: 25,
                             backgroundColor: boxController.selectedIndex == 1
                                 ? Colors.white
                                 : Colors.black,
-                            child: Icon(
-                              Icons.apartment,
-                              color: boxController.selectedIndex == 1
-                                  ? Colors.orange
-                                  : Colors.white,
-                            ),
+                            child: Icon(Icons.apartment,
+                                color: boxController.selectedIndex == 1
+                                    ? Colors.orange
+                                    : Colors.white),
                           ),
-
-                          const SizedBox(height:10),
-
+                          SizedBox(height: 10),
                           Text(
-                            "Office",
+                            "office".tr(),
                             style: TextStyle(
-                              fontSize:16,
+                              fontSize: 16,
                               color: boxController.selectedIndex == 1
                                   ? Colors.white
                                   : Colors.black,
                             ),
+                            textAlign: TextAlign.center,
                           ),
-
-                          const SizedBox(height:4),
-
+                          SizedBox(height: 4),
                           Text(
-                            "35 Km Away",
+                            "35 Km Away".tr(),
                             style: TextStyle(
-                              fontSize:12,
+                              fontSize: 12,
                               color: boxController.selectedIndex == 1
                                   ? Colors.white
                                   : Colors.grey,
                             ),
-                          )
+                            textAlign: TextAlign.center,
+                          ),
                         ],
                       ),
                     ),
                   ),
 
-                  //HOME
-
+                  // Home
                   GestureDetector(
-                    onTap: (){
+                    onTap: () {
                       context.read<BoxController>().selectBox(2);
+                      Navigator.push(context,
+                          MaterialPageRoute(builder: (_) => ScheduleRide()));
                     },
                     child: Container(
                       height: 200,
                       width: 150,
-                      margin: const EdgeInsets.only(right: 15),
-
+                      margin: EdgeInsets.only(right: 15),
                       decoration: BoxDecoration(
                         color: boxController.selectedIndex == 2
                             ? Colors.orange
                             : Colors.grey[100],
                         borderRadius: BorderRadius.circular(20),
                       ),
-
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-
                           CircleAvatar(
                             radius: 25,
                             backgroundColor: boxController.selectedIndex == 2
                                 ? Colors.white
                                 : Colors.black,
-                            child: Icon(
-                              Icons.home,
-                              color: boxController.selectedIndex == 2
-                                  ? Colors.orange
-                                  : Colors.white,
-                            ),
+                            child: Icon(Icons.home,
+                                color: boxController.selectedIndex == 2
+                                    ? Colors.orange
+                                    : Colors.white),
                           ),
-
-                          const SizedBox(height:10),
-
+                          SizedBox(height: 10),
                           Text(
-                            "Home",
+                            "home".tr(),
                             style: TextStyle(
-                              fontSize:16,
+                              fontSize: 16,
                               color: boxController.selectedIndex == 2
                                   ? Colors.white
                                   : Colors.black,
                             ),
                           ),
-
-                          const SizedBox(height:4),
-
+                          SizedBox(height: 4),
                           Text(
-                            "20 Km Away",
+                            "20 Km Away".tr(),
                             style: TextStyle(
-                              fontSize:12,
+                              fontSize: 12,
                               color: boxController.selectedIndex == 2
                                   ? Colors.white
                                   : Colors.grey,
                             ),
-                          )
+                          ),
                         ],
                       ),
                     ),
@@ -282,86 +252,127 @@ class _CurrentLocationState extends State<CurrentLocation> {
               ),
             ),
 
-           SizedBox(height: 50,),
+            SizedBox(height: 50),
 
-
-
-            /// BOTTOM NAVIGATION
+            // ── Bottom Navigation ──────────────────────────────
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
 
+                // Home
                 Column(
-                  children:[
+                  children: [
                     IconButton(
-                      onPressed: (){},
-                      icon: const Icon(Icons.home,
-                          color: Colors.grey,
-                      size: 30,),
+                      onPressed: () =>
+                          context.read<BottomNavController>().selectNav(0),
+                      icon: Icon(
+                        Icons.home,
+                        size: 30,
+                        color: navController.selectedIndex == 0
+                            ? Colors.orange
+                            : Colors.grey,
+                      ),
                     ),
-                    const Text("Home",
-                        style: TextStyle(fontSize:12,
-                            color: Colors.black,))
+                    Text(
+                      "home".tr(),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: navController.selectedIndex == 0
+                            ? Colors.orange
+                            : Colors.black,
+                      ),
+                    ),
                   ],
                 ),
 
+                // Wallet
                 Column(
-                  children:[
+                  children: [
                     IconButton(
-                      onPressed: (){},
-                      icon: const Icon(Icons.account_balance_wallet,
-                          color: Colors.grey,
-                      size: 30,),
-                    ),
-                    const Text("Wallet",style: TextStyle(fontSize:12))
-                  ],
-                ),
-
-                Column(
-                  children:[
-                    IconButton(
-                      onPressed: (){
+                      onPressed: () {
+                        context.read<BottomNavController>().selectNav(1);
                         Navigator.push(context,
-                            MaterialPageRoute(
-                                builder: (_)=>
-                                    BookRidePage()
-                            )
-                        );
+                            MaterialPageRoute(builder: (_) => WalletScreen()));
                       },
-                      icon: const Icon(Icons.calendar_month,
-                          color: Colors.grey,
-                      size: 30,),
+                      icon: Icon(
+                        Icons.account_balance_wallet,
+                        size: 30,
+                        color: navController.selectedIndex == 1
+                            ? Colors.orange
+                            : Colors.grey,
+                      ),
                     ),
-                    const Text("Bookings",style: TextStyle(fontSize:12))
+                    Text(
+                      "wallet".tr(),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: navController.selectedIndex == 1
+                            ? Colors.orange
+                            : Colors.black,
+                      ),
+                    ),
                   ],
                 ),
 
+                // Bookings
                 Column(
-                  children:[
+                  children: [
                     IconButton(
-                      onPressed: (){},
-                      icon: const Icon(Icons.chat,
-                          color: Colors.grey,
-                      size: 30,),
+                      onPressed: () {
+                        context.read<BottomNavController>().selectNav(2);
+                        Navigator.push(context,
+                            MaterialPageRoute(builder: (_) => BookingsPage()));
+                      },
+                      icon: Icon(
+                        Icons.calendar_month,
+                        size: 30,
+                        color: navController.selectedIndex == 2
+                            ? Colors.orange
+                            : Colors.grey,
+                      ),
                     ),
-                    const Text("Chat",style: TextStyle(fontSize:12))
+                    Text(
+                      "bookings".tr(),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: navController.selectedIndex == 2
+                            ? Colors.orange
+                            : Colors.black,
+                      ),
+                    ),
                   ],
                 ),
 
+                // Profile
                 Column(
-                  children:[
+                  children: [
                     IconButton(
-                      onPressed: (){},
-                      icon: const Icon(Icons.person,
-                          color: Colors.grey,
-                      size: 30,),
+                      onPressed: () {
+                        context.read<BottomNavController>().selectNav(4);
+                        Navigator.push(context,
+                            MaterialPageRoute(builder: (_) => ProfilePage()));
+                      },
+                      icon: Icon(
+                        Icons.person,
+                        size: 30,
+                        color: navController.selectedIndex == 4
+                            ? Colors.orange
+                            : Colors.grey,
+                      ),
                     ),
-                    const Text("Profile",style: TextStyle(fontSize:12))
+                    Text(
+                      "profile".tr(),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: navController.selectedIndex == 4
+                            ? Colors.orange
+                            : Colors.black,
+                      ),
+                    ),
                   ],
                 ),
-
               ],
-            )
+            ),
           ],
         ),
       ),
@@ -369,11 +380,19 @@ class _CurrentLocationState extends State<CurrentLocation> {
   }
 }
 
+// ─── PROVIDERS ───────────────────────────────────────────────────────────────
+
 class BoxController extends ChangeNotifier {
-
   int selectedIndex = -1;
+  void selectBox(int index) {
+    selectedIndex = index;
+    notifyListeners();
+  }
+}
 
-  void selectBox(int index){
+class BottomNavController extends ChangeNotifier {
+  int selectedIndex = 0;
+  void selectNav(int index) {
     selectedIndex = index;
     notifyListeners();
   }

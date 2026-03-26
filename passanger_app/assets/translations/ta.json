@@ -1,0 +1,40 @@
+{
+
+  "Welcome to Your": "உங்களை வரவேற்கிறோம்",
+  "Ultimate \n Transportation Solution": "உங்களின் இறுதிப் போக்குவரத்துத் தீர்விற்கு ",
+  "Already  have an account ?": "ஏற்கனவே கணக்கு உள்ளதா?",
+
+
+ 
+  "Sign In": "உள்நுழையவும்",
+  "Email": "மின்னஞ்சல்",
+  "Password": "கடவுச்சொல்",
+  "Don't have an account? ": "கணக்கு இல்லையா?",
+  "Sign Up": "பதிவு செய்",
+  "Hi! Welcome back, you've been missed": "வணக்கம்! மீண்டும் வருக.",
+  "Forgot Password?": "கடவுச்சொல் மறந்துவிட்டீர்களா?",
+  "Please enter email and password": "மின்னஞ்சல் மற்றும் கடவுச்சொல்லை உள்ளிடவும்.",
+  "Invalid email": "மின்னஞ்சல் தவறானது",
+  "Password contains at least 8 characters": "கடவுச்சொல் குறைந்தது 8 எழுத்துகள் கொண்டிருக்க வேண்டும்",
+
+
+
+ "current_location": "தற்போதைய இடம்",
+  "where_to": "எங்கே செல்ல?",
+  "manage": "நிர்வகி",
+  "destination": "சேரும் இடம்",
+  "enter_destination": "சேரும் இடம் உள்ளிடு",
+  "office": "அலுவலகம்",
+  "35 Km Away": "35 கி.மீ தூரம்",
+  "home": "வீடு",
+  "20 Km Away": "20 கி.மீ தூரம்",
+  "wallet": "பணப்பை",
+  "bookings": "முன்பதிவுகள்",
+  "profile": "சுயவிவரம்",
+
+
+"Destination": "சேரும் இடம்",
+"Saved Places": "சேமித்த இடங்கள்",
+"Submit": "சமர்ப்பி"
+                
+}

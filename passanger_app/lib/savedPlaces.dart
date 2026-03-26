@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:passanger_app/book_a_ride.dart';
-import 'package:passanger_app/destination.dart';
+import 'package:passanger_app/Book_a_ride.dart';
+import 'package:passanger_app/Destination.dart';
 import 'package:provider/provider.dart';
 
 class SavedPlaces extends StatelessWidget {
   const SavedPlaces({super.key});
 
-  @override
+  @override 
   Widget build(BuildContext context) {
 
     final auth = context.watch<CheckBoxController>();
@@ -185,5 +185,10 @@ class CheckBoxController extends ChangeNotifier {
 
       notifyListeners();
     }
+  }
+
+  void addPlace(String address) {
+    myLocationList.add(address);
+    notifyListeners();
   }
 }

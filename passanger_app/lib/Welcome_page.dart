@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:passanger_app/authendication/signIn_page.dart';
 import 'package:passanger_app/welcome_page/page1.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class welcome_page extends StatefulWidget {
   const welcome_page({super.key});
@@ -24,7 +25,7 @@ class _welcome_pageState extends State<welcome_page> {
             ClipPath(
               clipper: WelcomeClipper(),
               child: SizedBox(
-                height: MediaQuery.of(context).size.height*0.6,
+                height: MediaQuery.of(context).size.height*0.7,
                 child: Image.asset(
                   'assets/images/welcome_img1.jpg',
                   fit: BoxFit.cover,
@@ -51,7 +52,7 @@ class _welcome_pageState extends State<welcome_page> {
 
                Text(
               'Lorem ipsum dolor sit amet,consectetur\n'
-                  'adipiscing elit, sed do eiusmod tempor incidunt',
+                  'adipiscing elit, sed do eiusmod tempor incidunt'.tr(),
               style: TextStyle(color: Colors.grey),
               textAlign: TextAlign.center,
             ),
@@ -79,7 +80,7 @@ class _welcome_pageState extends State<welcome_page> {
             //   ),
             // ),
 
-            SizedBox(height:150),
+            SizedBox(height:50),
 
             Row(
               mainAxisAlignment: MainAxisAlignment.center,

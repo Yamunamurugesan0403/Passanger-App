@@ -1,21 +1,36 @@
-import 'dart:nativewrappers/_internal/vm/lib/async_patch.dart';
+
+import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:passanger_app/TrackDriver_Arrived.dart';
+import 'package:passanger_app/current_location.dart';
+import 'package:provider/provider.dart';
+import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 class Track_Driver extends StatefulWidget {
   const Track_Driver({super.key});
 
   @override
   State<Track_Driver> createState() => _Track_DriverState();
 }
-
 class _Track_DriverState extends State<Track_Driver> {
   @override
+  void initState(){
+    super.initState();
+    Future.delayed(Duration(seconds: 3),(){
+      Navigator.push(context, MaterialPageRoute(builder: (_)=>Arrived())
+      );
+    }
+    );
+  }
+  @override
   Widget build(BuildContext context) {
+final phoneProvider = Provider.of<PhoneProvider>(context, listen: false);
+  
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
-            /// HEADER
             Padding(
               padding:EdgeInsets.symmetric(horizontal: 15, vertical: 10),
               child: Row(
@@ -67,7 +82,7 @@ class _Track_DriverState extends State<Track_Driver> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text("Driver is Ariving...",
+                  Text("Driver is Arriving...",
                   style: TextStyle(fontSize: 17),
                   ),
                   Text("5 Min Away",
@@ -101,22 +116,20 @@ class _Track_DriverState extends State<Track_Driver> {
                           ),
                         ],
                       ),
-                      SizedBox(width: 50,),
-                      CircleAvatar(
-                        radius: 25,
-                        child: IconButton(onPressed: (){},
-                            icon: Icon(Icons.message,
-                              color: Colors.orange,)
+                      SizedBox(width: 120,),
+                     
+                      GestureDetector(
+                        onTap: (){
+                          Provider.of<PhoneProvider>(context,listen:false)
+                          .makePhoneCall("9876543210");
+                        },
+                        child: CircleAvatar(
+                      radius: 25,
+                          child: Icon(Icons.call,
+                          color: Colors.orange,),
                         ),
-                      ),
-                      SizedBox(width: 20,),
-                      CircleAvatar(
-                        radius: 25,
-                        child: IconButton(onPressed: (){},
-                            icon: Icon(Icons.call,
-                              color: Colors.orange,)
-                        ),
-                      ),
+
+                      )
                     ],
                   )
                 ],
@@ -163,11 +176,39 @@ class _Track_DriverState extends State<Track_Driver> {
               
               SizedBox(height: 30,),
               
-              Container(
+              Container(                  
                 height: 80,
                 width: double.infinity,
                 padding: EdgeInsets.all(20),
-                child: ElevatedButton(onPressed: (){},
+                child: ElevatedButton(onPressed: (){   
+                  showDialog(context: context,
+                  builder: (context){
+                    return AlertDialog(
+                      title: Text("Cancel Ride"),
+                      content: Text("Are you sure you want to cancel the ride?"),
+                      actions: [
+                        TextButton(onPressed: (){
+                          Navigator.pop(context);
+                        },
+                        child: Text("No",
+                        style: TextStyle(color: Colors.grey)
+                        )
+                        ),
+
+                        TextButton(onPressed: (){
+                          Navigator.push(context, MaterialPageRoute(builder: (_)=>CurrentLocation()
+                          )
+                          );
+                        },
+                        child: Text("Yes",
+                        style: TextStyle(color: Colors.orange)
+                        )
+                        )
+                      ],
+                    );
+                  }
+                  );
+                },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.orange
                     ),
@@ -183,5 +224,37 @@ class _Track_DriverState extends State<Track_Driver> {
         ),
       ),
     );
+  }
+}
+
+
+class PhoneProvider extends ChangeNotifier {
+  bool _isCalling = false;
+  String _currentNumber = '';
+
+  bool get isCalling => _isCalling;
+  String get currentNumber => _currentNumber;
+
+  Future<void> makePhoneCall(String phoneNumber) async {
+    final Uri phoneUri = Uri(scheme: 'tel', path: phoneNumber);
+
+    try {
+      if (await canLaunchUrl(phoneUri)) {
+        _isCalling = true;
+        _currentNumber = phoneNumber;
+        notifyListeners();
+
+        await launchUrl(phoneUri);
+
+        _isCalling = false;
+        notifyListeners();
+      } else {
+        debugPrint('Could not launch phone call to $phoneNumber');
+      }
+    } catch (e) {
+      _isCalling = false;
+      notifyListeners();
+      debugPrint('Error making phone call: $e');
+    }
   }
 }

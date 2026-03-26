@@ -1,0 +1,42 @@
+{
+
+  "Welcome to Your": "Welcome to Your",
+  "Ultimate \n Transportation Solution": "Ultimate \n Transportation Solution",
+  "Already  have an account ?": "Already  have an account ?",
+
+
+ 
+  "Sign In": "Sign In",
+  "Email": "Email",
+  "Password": "Password",
+  "Don't have an account?": "Don't have an account?",
+  "Sign Up": "Sign Up",
+  "Hi! Welcome back, you've been missed": "Hi! Welcome back, you've been missed",
+  "Forgot Password?": "Forgot Password?",
+  "Don't have an account? ": "Don't have an account? ",
+  "Please enter email and password": "Please enter email and password",
+  "Invalid email": "Invalid email",
+  "Password contains at least 8 characters": "Password contains at least 8 characters",
+
+
+
+"current_location": "Current Location",
+  "where_to": "Where to?",
+  "manage": "MANAGE",
+  "destination": "Destination",
+  "enter_destination": "Enter Destination",
+  "office": "Office",
+  "35 Km Away": "35 Km Away",
+  "home": "Home",
+  "20 Km Away": "20 Km Away",
+  "wallet": "Wallet",
+  "bookings": "Bookings",
+  "profile": "Profile",
+
+"Destination": "Destination",
+"Saved Places": "Saved Places",
+"Submit": "Submit"
+
+
+
+}

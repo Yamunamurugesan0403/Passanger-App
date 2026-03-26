@@ -13,7 +13,7 @@ class ScheduleRide extends StatefulWidget {
 class _ScheduleRideState extends State<ScheduleRide> {
   @override
   Widget build(BuildContext context) {
-    final rideProvider = context.watch<RideSchedulingProvider>();
+    final rideProvider = context.watch<SchedulingProvider>();
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -96,16 +96,15 @@ class _ScheduleRideState extends State<ScheduleRide> {
                   ),
                 ),
                 child: CupertinoDatePicker(
-                  initialDateTime: rideProvider.selectedDateTime,
-                  mode: CupertinoDatePickerMode.dateAndTime,
-                  use24hFormat: false,
-                  minimumDate: DateTime.now().subtract(
-                    Duration(minutes: 1),
-                  ),
-                  onDateTimeChanged: (DateTime newDateTime) {
-                    rideProvider.updateDateTime(newDateTime);
-                  },
-                ),
+                        minimumDate: DateTime.now(),  // Can't book in the past
+                      maximumDate: DateTime.now().add(Duration(days: 30)), // Book up to 30 days ahead
+                      initialDateTime: rideProvider.selectedDateTime,
+                        mode: CupertinoDatePickerMode.dateAndTime,
+                          use24hFormat: false,
+                      onDateTimeChanged: (DateTime newDateTime) {
+                rideProvider.updateDateTime(newDateTime);
+                },
+                 ),
               ),
             ),
 
@@ -143,10 +142,14 @@ class _ScheduleRideState extends State<ScheduleRide> {
 }
 
 
-class RideSchedulingProvider extends ChangeNotifier {
+class SchedulingProvider extends ChangeNotifier {
   DateTime _selectedDateTime = DateTime.now();
 
-  DateTime get selectedDateTime => _selectedDateTime;
+  DateTime get selectedDateTime {
+    final now = DateTime.now();
+    // Always return a valid time >= now
+    return _selectedDateTime.isBefore(now) ? now : _selectedDateTime;
+  }
 
   void updateDateTime(DateTime newDateTime) {
     _selectedDateTime = newDateTime;

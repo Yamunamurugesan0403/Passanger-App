@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:passanger_app/Book_a_ride.dart';
 import 'package:passanger_app/current_location.dart';
 import 'package:passanger_app/savedPlaces.dart';
 import 'package:provider/provider.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class Destination extends StatefulWidget {
   const Destination({super.key});
@@ -40,7 +42,7 @@ class _DestinationState extends State<Destination> {
 
                 Expanded(
                   child: Text(
-                    "Destination",
+                    "Destination".tr(),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 20,
@@ -78,7 +80,7 @@ class _DestinationState extends State<Destination> {
 
                       Expanded(
                         child: Text(
-                          "6391 Elgin St. Celina, Delawa..",
+                          "6391 Elgin St. Celina, Delawa..".tr(),
                           style: TextStyle(fontSize: 15),
                         ),
                       ),
@@ -105,7 +107,7 @@ class _DestinationState extends State<Destination> {
 
                       Expanded(
                         child: Text(
-                          "1901 Thornridge Cir. Sh...",
+                          "1901 Thornridge Cir. Sh...".tr(),
                           style: TextStyle(fontSize: 15),
                         ),
                       ),
@@ -148,7 +150,7 @@ class _DestinationState extends State<Destination> {
 
                   Expanded(
                     child: Text(
-                      "Saved Places",
+                      "Saved Places".tr(),
                       style: TextStyle(fontSize: 16),
                     ),
                   ),
@@ -196,6 +198,32 @@ SizedBox(height: 20,),
 
             )
           ],
+        ),
+      ),
+      bottomNavigationBar: Padding(
+        padding:EdgeInsets.all(16),
+        child: SizedBox(
+          height: 55,
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: () {
+             Navigator.push(context, MaterialPageRoute(builder: (_)=>BookRidePage()));
+
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.orange,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+            child: Text(
+              "Submit".tr(),
+              style: TextStyle(fontSize: 17,
+                color: Colors.white,
+              ),
+            ),
+          ),
         ),
       ),
     );

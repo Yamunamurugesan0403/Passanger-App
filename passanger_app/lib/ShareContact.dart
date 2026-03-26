@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:passanger_app/DriverNotFound.dart';
-import 'package:passanger_app/RideFound.dart';
+import 'package:passanger_app/RequestRide.dart';
+import 'package:passanger_app/Searching_Ride.dart';
 import 'package:provider/provider.dart';
 class RideNow extends StatelessWidget {
   const RideNow({super.key});
@@ -33,7 +34,7 @@ class RideNow extends StatelessWidget {
 
                   Expanded(
                     child: Text(
-                      "Ride Contact",
+                      "Book Ride",
                       textAlign: TextAlign.center,
                       style: TextStyle(
                           fontSize:20,
@@ -55,7 +56,7 @@ class RideNow extends StatelessWidget {
       /// BOTTOM PANEL
       bottomNavigationBar: Container(
 
-        height:420,
+        height:480,
         padding:EdgeInsets.all(20),
 
         decoration:BoxDecoration(
@@ -179,10 +180,10 @@ class RideNow extends StatelessWidget {
                   size:30
               ),
 
-              title: const Text(
-                "Choose another contact",
-                style: TextStyle(fontSize:17),
-              ),
+              title: Text("Choose anothe contact",
+              style: TextStyle(
+                fontSize: 17
+              ),)
             ),
 
             const Spacer(),
@@ -192,32 +193,32 @@ class RideNow extends StatelessWidget {
               width:double.infinity,
               height:55,
 
-              // child: ElevatedButton(
-              //
-              //   style: ElevatedButton.styleFrom(
-              //       backgroundColor: Colors.orange,
-              //       shape: RoundedRectangleBorder(
-              //           borderRadius: BorderRadius.circular(15)
-              //       )
-              //   ),
-              //
-              //   onPressed: (){
-              //     Navigator.push(context,
-              //         MaterialPageRoute(
-              //             builder: (_)=>
-              //                 Drivernotfound()
-              //         )
-              //     );
-              //   },
-              //
-              //   child: const Text(
-              //     "Confirm",
-              //     style: TextStyle(
-              //         fontSize:18,
-              //         color: Colors.white
-              //     ),
-              //   ),
-              // ),
+              child: ElevatedButton(
+
+                style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.orange,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15)
+                    )
+                ),
+
+                onPressed: (){
+                  Navigator.push(context,
+                      MaterialPageRoute(
+                          builder: (_)=>
+                              Searching()
+                      )
+                  );
+                },
+
+                child: const Text(
+                  "Confirm",
+                  style: TextStyle(
+                      fontSize:18,
+                      color: Colors.white
+                  ),
+                ),
+              ),
             )
           ],
         ),
